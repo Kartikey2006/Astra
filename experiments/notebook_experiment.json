@@ -1,0 +1,50 @@
+{
+  "experiment_id": "NOTEBOOK_EXP_01",
+  "name": "Notebook Zero-Shot Action Sequence Protocol",
+  "description": "Zero-shot evaluation protocol verifying the 5-step notebook activity cycle with Microsoft X-CLIP video classification and deterministic FSM.",
+  "version": "1.0.0",
+  "created_at": "2026-08-26T00:00:00Z",
+  "author": "ASTRA Mission Operations",
+  "steps": [
+    {
+      "id": 1,
+      "name": "Open Notebook",
+      "description": "Astronaut opens the experiment log notebook on the workstation.",
+      "expected_actions": ["OPEN_NOTEBOOK"],
+      "duration_seconds": 15,
+      "required_objects": ["NOTEBOOK"]
+    },
+    {
+      "id": 2,
+      "name": "Pick Up Pen",
+      "description": "Pick up the data recording stylus or pen from the desk.",
+      "expected_actions": ["PICK_UP_PEN"],
+      "duration_seconds": 10,
+      "required_objects": ["PEN"]
+    },
+    {
+      "id": 3,
+      "name": "Write In Notebook",
+      "description": "Record manual payload observations in the open log notebook.",
+      "expected_actions": ["WRITE_IN_NOTEBOOK"],
+      "duration_seconds": 20,
+      "required_objects": ["PEN", "NOTEBOOK"]
+    },
+    {
+      "id": 4,
+      "name": "Put Down Pen",
+      "description": "Place the writing pen securely back on the workstation surface.",
+      "expected_actions": ["PUT_DOWN_PEN"],
+      "duration_seconds": 10,
+      "required_objects": ["PEN"]
+    },
+    {
+      "id": 5,
+      "name": "Close Notebook",
+      "description": "Close the log notebook to complete documentation protocol.",
+      "expected_actions": ["CLOSE_NOTEBOOK"],
+      "duration_seconds": 15,
+      "required_objects": ["NOTEBOOK"]
+    }
+  ]
+}

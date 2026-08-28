@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "description": "Configurable class registry for ASTRA HAR actions and Custom Experiment Objects. Update with official SIH experiment specification.",
+  "har_activity_classes": [
+    "STERILIZE_SURFACE",
+    "WIPE_CONTAINMENT_AREA",
+    "INSPECT_CONTAINER",
+    "CHECK_VIAL_LABEL",
+    "PIPETTE_LIQUID",
+    "DISPENSE_REAGENT",
+    "VORTEX_SAMPLE",
+    "MIX_TUBE",
+    "PLACE_IN_CENTRIFUGE",
+    "LOAD_ROTOR",
+    "CLOSE_LID",
+    "LATCH_CHAMBER",
+    "STORE_FREEZER",
+    "TRANSFER_TO_MELFI",
+    "IDLE_STANDBY",
+    "UNEXPECTED_MOVEMENT"
+  ],
+  "experiment_object_classes": [
+    "SAMPLE_VIAL",
+    "PIPETTE",
+    "PIPETTE_TIP",
+    "CENTRIFUGE",
+    "VORTEX_MIXER",
+    "ETHANOL_WIPE",
+    "MELFI_FREEZER",
+    "GLOVEBOX_PORT"
+  ]
+}

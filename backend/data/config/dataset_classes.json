@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "har_activity_classes": [
+    "STERILIZE_SURFACE",
+    "INSPECT_CONTAINER",
+    "PIPETTE_LIQUID",
+    "VORTEX_SAMPLE",
+    "PLACE_IN_CENTRIFUGE",
+    "CLOSE_LID",
+    "STORE_FREEZER"
+  ],
+  "experiment_object_classes": [
+    "SAMPLE_VIAL",
+    "PIPETTE",
+    "CENTRIFUGE",
+    "VORTEX_MIXER",
+    "ETHANOL_WIPE",
+    "MELFI_FREEZER"
+  ]
+}

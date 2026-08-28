@@ -1,0 +1,66 @@
+{
+  "experiment_id": "BAS_EXP_01",
+  "name": "Bio-Astronautics Sample Processing & Centrifugation",
+  "description": "On-board bio-astronautics protocol for sample preparation, reagent mixing, centrifugation, and cryogenic storage.",
+  "version": "1.0.0",
+  "created_at": "2026-08-24T00:00:00Z",
+  "author": "BAS Mission Operations",
+  "steps": [
+    {
+      "id": 1,
+      "name": "Sterilize Work Area",
+      "description": "Sanitize glovebox workspace using ethanol wipes prior to handling biosamples.",
+      "expected_actions": ["STERILIZE_SURFACE", "WIPE_CONTAINMENT_AREA"],
+      "duration_seconds": 15,
+      "required_objects": ["ETHANOL_WIPE", "GLOVEBOX"]
+    },
+    {
+      "id": 2,
+      "name": "Inspect Sample Vial",
+      "description": "Retrieve biosample vial from temp container and visually inspect seal.",
+      "expected_actions": ["INSPECT_CONTAINER", "CHECK_VIAL_LABEL"],
+      "duration_seconds": 10,
+      "required_objects": ["SAMPLE_VIAL"]
+    },
+    {
+      "id": 3,
+      "name": "Pipette Reagent Liquid",
+      "description": "Dispense 500uL buffer reagent into the primary biosample tube.",
+      "expected_actions": ["PIPETTE_LIQUID", "DISPENSE_REAGENT"],
+      "duration_seconds": 20,
+      "required_objects": ["PIPETTE", "SAMPLE_VIAL", "REAGENT_BOTTLE"]
+    },
+    {
+      "id": 4,
+      "name": "Vortex Mix Solution",
+      "description": "Place tube on vortex mixer for 10 seconds to homogenize liquid.",
+      "expected_actions": ["VORTEX_SAMPLE", "MIX_TUBE"],
+      "duration_seconds": 15,
+      "required_objects": ["SAMPLE_VIAL", "VORTEX_MIXER"]
+    },
+    {
+      "id": 5,
+      "name": "Load Centrifuge Rotor",
+      "description": "Place balanced vials into opposite slots of the micro-centrifuge rotor.",
+      "expected_actions": ["PLACE_IN_CENTRIFUGE", "LOAD_ROTOR"],
+      "duration_seconds": 15,
+      "required_objects": ["SAMPLE_VIAL", "CENTRIFUGE"]
+    },
+    {
+      "id": 6,
+      "name": "Seal Chamber Lid",
+      "description": "Close and latch centrifuge chamber lid securely.",
+      "expected_actions": ["CLOSE_LID", "LATCH_CHAMBER"],
+      "duration_seconds": 10,
+      "required_objects": ["CENTRIFUGE"]
+    },
+    {
+      "id": 7,
+      "name": "Cryo-Store Biosample",
+      "description": "Transfer processed biosample tube to -80C MELFI freezer slot.",
+      "expected_actions": ["STORE_FREEZER", "TRANSFER_TO_MELFI"],
+      "duration_seconds": 15,
+      "required_objects": ["SAMPLE_VIAL", "MELFI_FREEZER"]
+    }
+  ]
+}

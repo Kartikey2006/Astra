@@ -1,0 +1,50 @@
+# ASTRA Model Training Configuration
+
+# 1. Temporal Human Activity Recognition (HAR)
+har_model:
+  architecture: "LightweightTemporalHAR" # Options: LightweightTemporalHAR, CNN_LSTM, Conv3D
+  num_classes: 16
+  class_names:
+    - "STERILIZE_SURFACE"
+    - "WIPE_CONTAINMENT_AREA"
+    - "INSPECT_CONTAINER"
+    - "CHECK_VIAL_LABEL"
+    - "PIPETTE_LIQUID"
+    - "DISPENSE_REAGENT"
+    - "VORTEX_SAMPLE"
+    - "MIX_TUBE"
+    - "PLACE_IN_CENTRIFUGE"
+    - "LOAD_ROTOR"
+    - "CLOSE_LID"
+    - "LATCH_CHAMBER"
+    - "STORE_FREEZER"
+    - "TRANSFER_TO_MELFI"
+    - "IDLE_STANDBY"
+    - "UNEXPECTED_MOVEMENT"
+  
+  # Temporal Video Parameters
+  temporal_window_size: 16 # Number of frames per clip sequence
+  frame_sampling_stride: 2 # Stride when sampling frames from clip
+  image_resolution: [112, 112] # [height, width]
+  
+  # Hyperparameters
+  batch_size: 8
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  device: "auto" # 'cuda', 'cpu', or 'auto'
+  
+  # Dataset Paths
+  dataset_root: "./data/datasets/har_splits"
+  checkpoint_dir: "./ai/checkpoints"
+  save_filename: "har_model.pt"
+
+# 2. Custom Experiment Object Detection (YOLO)
+yolo_object_model:
+  base_model: "yolov8n.pt"
+  data_yaml: "./data/datasets/yolo_objects/data.yaml"
+  epochs: 50
+  image_size: 640
+  batch_size: 16
+  learning_rate: 0.01
+  save_dir: "./ai/checkpoints/yolo_custom"
